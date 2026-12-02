@@ -1,0 +1,21 @@
+// Config for the example Worker in example/. The library itself (src/)
+// needs no bindings: consumers pass in their own ASSETS / R2 binding.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-semantic-profile-example",
+  "main": "example/worker.ts",
+  "compatibility_date": "2026-11-01",
+  // rdfxml-streaming-parser is built on Node-style streams
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "example/public",
+    "binding": "ASSETS",
+    // Let the Worker see "/" and "/profile*" before static assets do
+    "run_worker_first": true
+  },
+  "r2_buckets": [{ "binding": "PROFILE_BUCKET", "bucket_name": "my-semantic-profile" }],
+  "vars": {
+    // "asset" serves example/public/data/sergey.rdf, "r2" serves sergey.rdf from the bucket
+    "PROFILE_SOURCE": "asset"
+  }
+}
