@@ -1,26 +1,21 @@
+// Config for the example Worker in example/. The library itself (src/)
+// needs no bindings: consumers pass in their own ASSETS / R2 binding.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "my-semantic-profile",
-  "main": "src/index.ts",
+  "name": "my-semantic-profile-example",
+  "main": "example/worker.ts",
   "compatibility_date": "2026-11-01",
   // rdfxml-streaming-parser is built on Node-style streams
   "compatibility_flags": ["nodejs_compat"],
-  "durable_objects": {
-    "bindings": [{ "name": "PROFILE", "class_name": "ProfileStore" }]
+  "assets": {
+    "directory": "example/public",
+    "binding": "ASSETS",
+    // Let the Worker see "/" and "/profile*" before static assets do
+    "run_worker_first": true
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProfileStore"] }],
+  "r2_buckets": [{ "binding": "PROFILE_BUCKET", "bucket_name": "my-semantic-profile" }],
   "vars": {
-    // Name of the Durable Object instance that holds this profile
-    "PROFILE_NAME": "sergey",
-    // Base IRI used when importing a document without an explicit ?base=
-    "DOCUMENT_URI": "https://www.sergeychernyshev.com/sergey.rdf",
-    // Optional: the person this profile is about. When empty, the Worker
-    // uses foaf:primaryTopic of the foaf:PersonalProfileDocument, or else
-    // the first foaf:Person it finds.
-    "PERSON_URI": "",
-    // Extra path that always serves RDF/XML, so old links keep working
-    "LEGACY_RDF_PATH": "/sergey.rdf"
+    // "asset" serves example/public/data/sergey.rdf, "r2" serves sergey.rdf from the bucket
+    "PROFILE_SOURCE": "asset"
   }
-  // ADMIN_TOKEN is a secret: `wrangler secret put ADMIN_TOKEN`
-  // (for local dev, put it in .dev.vars)
 }

@@ -9,19 +9,22 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "node test/roundtrip.mjs"
+    "test:unit": "node test/unit.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "test": "npm run typecheck && npm run test:unit"
   },
   "dependencies": {
     "n3": "^1.26.0",
+    "rdfa-streaming-parser": "^3.1.0",
     "rdfxml-streaming-parser": "^3.3.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.1",
     "@rdfjs/types": "^2.0.1",
     "@types/n3": "^1.26.0",
+    "esbuild": "^0.28.2",
     "jsonld": "^9.0.0",
     "microformats-parser": "^2.0.6",
-    "rdfa-streaming-parser": "^3.1.0",
     "typescript": "^5.9.0",
     "wrangler": "^4.170.0"
   }
