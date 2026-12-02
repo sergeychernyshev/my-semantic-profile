@@ -1,0 +1,28 @@
+{
+  "name": "my-semantic-profile-workers",
+  "version": "0.5.0",
+  "private": true,
+  "description": "My Semantic Profile, ported to Cloudflare Workers + Durable Objects (SQLite)",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/roundtrip.mjs"
+  },
+  "dependencies": {
+    "n3": "^1.26.0",
+    "rdfxml-streaming-parser": "^3.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@rdfjs/types": "^2.0.1",
+    "@types/n3": "^1.26.0",
+    "jsonld": "^9.0.0",
+    "microformats-parser": "^2.0.6",
+    "rdfa-streaming-parser": "^3.1.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.170.0"
+  }
+}

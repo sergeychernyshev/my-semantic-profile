@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test fixture shaped like the legacy sergey.rdf produced by the PHP version:
+  relative IRIs, multilingual literals, blank-node accounts and locations,
+  and foaf:knows entries with their own names and seeAlso links.
+-->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+    xmlns:iana="http://www.iana.org/assignments/relation/">
+
+  <foaf:PersonalProfileDocument rdf:about="">
+    <dc:title xml:lang="en">Sergey Chernyshev's FOAF Document</dc:title>
+    <dc:title xml:lang="ru">FOAF Сергея Чернышева</dc:title>
+    <foaf:maker rdf:resource="/sergey"/>
+    <foaf:primaryTopic rdf:resource="/sergey"/>
+    <iana:alternate rdf:resource="/profile/"/>
+  </foaf:PersonalProfileDocument>
+
+  <foaf:Person rdf:about="/sergey">
+    <foaf:name xml:lang="en">Sergey Chernyshev</foaf:name>
+    <foaf:name xml:lang="en">SergeyChe</foaf:name>
+    <foaf:name xml:lang="ru">Сергей Чернышев</foaf:name>
+    <foaf:homepage rdf:resource="https://www.sergeychernyshev.com/"/>
+    <foaf:weblog rdf:resource="https://www.sergeychernyshev.com/blog/"/>
+    <foaf:img rdf:resource="https://www.sergeychernyshev.com/photos/sergey_chernyshev_bw_square.jpg"/>
+    <foaf:interest rdf:resource="https://www.thebeatles.com/"/>
+    <foaf:based_near>
+      <geo:Point>
+        <geo:lat rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.7128</geo:lat>
+        <geo:long rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-74.0060</geo:long>
+      </geo:Point>
+    </foaf:based_near>
+    <foaf:account>
+      <foaf:OnlineAccount>
+        <dc:title xml:lang="en">GitHub</dc:title>
+        <foaf:accountServiceHomepage rdf:resource="https://github.com/"/>
+        <foaf:accountName>sergeychernyshev</foaf:accountName>
+        <foaf:accountProfilePage rdf:resource="https://github.com/sergeychernyshev"/>
+      </foaf:OnlineAccount>
+    </foaf:account>
+    <foaf:account>
+      <foaf:OnlineAccount>
+        <dc:title xml:lang="en">Bluesky</dc:title>
+        <foaf:accountServiceHomepage rdf:resource="https://bsky.app/"/>
+        <foaf:accountName>sergeyche.dev</foaf:accountName>
+        <foaf:accountProfilePage rdf:resource="https://bsky.app/profile/sergeyche.dev"/>
+      </foaf:OnlineAccount>
+    </foaf:account>
+    <foaf:knows rdf:resource="http://danbri.org/foaf.rdf#danbri"/>
+    <foaf:knows rdf:resource="#yaronkoren"/>
+    <rdfs:seeAlso rdf:resource="https://github.com/sergeychernyshev/my-semantic-profile"/>
+  </foaf:Person>
+
+  <rdf:Description rdf:about="https://www.sergeychernyshev.com/">
+    <dc:title xml:lang="en">Sergey Chernyshev's home page</dc:title>
+    <dc:title xml:lang="ru">Домашняя страница Сергея Чернышева</dc:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.sergeychernyshev.com/blog/">
+    <dc:title xml:lang="en">Binary Orders of Magnitude</dc:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://www.thebeatles.com/">
+    <dc:title xml:lang="en">The Beatles</dc:title>
+    <dc:title xml:lang="ru">Битлз</dc:title>
+  </rdf:Description>
+
+  <foaf:Person rdf:about="http://danbri.org/foaf.rdf#danbri">
+    <foaf:name xml:lang="en">Dan Brickley</foaf:name>
+    <foaf:name xml:lang="ru">Дэн Брикли</foaf:name>
+    <foaf:homepage rdf:resource="http://danbri.org/"/>
+    <rdfs:seeAlso rdf:resource="http://danbri.org/foaf.rdf"/>
+  </foaf:Person>
+  <foaf:Person rdf:about="#yaronkoren">
+    <foaf:name xml:lang="en">Yaron Koren</foaf:name>
+  </foaf:Person>
+
+  <!-- Same blank-node labels in two imports must not merge -->
+  <rdf:Description rdf:nodeID="shared">
+    <rdfs:label>first import's blank node</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-semantic-profile",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // rdfxml-streaming-parser is built on Node-style streams
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "PROFILE", "class_name": "ProfileStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProfileStore"] }],
+  "vars": {
+    // Name of the Durable Object instance that holds this profile
+    "PROFILE_NAME": "sergey",
+    // Base IRI used when importing a document without an explicit ?base=
+    "DOCUMENT_URI": "https://www.sergeychernyshev.com/sergey.rdf",
+    // Optional: the person this profile is about. When empty, the Worker
+    // uses foaf:primaryTopic of the foaf:PersonalProfileDocument, or else
+    // the first foaf:Person it finds.
+    "PERSON_URI": "",
+    // Extra path that always serves RDF/XML, so old links keep working
+    "LEGACY_RDF_PATH": "/sergey.rdf"
+  }
+  // ADMIN_TOKEN is a secret: `wrangler secret put ADMIN_TOKEN`
+  // (for local dev, put it in .dev.vars)
+}
